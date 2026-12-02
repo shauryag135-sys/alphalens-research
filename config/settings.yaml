@@ -1,0 +1,44 @@
+# Non-secret research and pipeline defaults.
+# Secrets and machine-specific values (DATABASE_URL, API keys) belong in .env.
+
+ingestion:
+  provider: yfinance
+  start_date: "2016-01-01"
+  # Re-request this many sessions before the latest stored date on incremental
+  # runs, so late provider corrections are picked up.
+  incremental_overlap_sessions: 5
+  max_retries: 3
+  backoff_initial_seconds: 1.0
+  backoff_multiplier: 2.0
+  request_timeout_seconds: 30
+  exchange_calendar: XNYS
+
+validation:
+  # Absolute daily return above which a record is flagged for corporate-action review.
+  extreme_return_threshold: 0.40
+
+features:
+  version: "1.0"
+
+backtest:
+  initial_capital: 100000
+  benchmark: SPY
+  commission_bps: 5
+  slippage_bps: 5
+  execution_timing: next_session_open
+
+portfolio:
+  max_positions: 10
+  max_position_weight: 0.15
+  max_sector_weight: 0.35
+  min_history_sessions: 252
+  min_avg_dollar_volume: 5000000
+  max_leverage: 1.0
+  allow_shorting: false
+  fractional_shares: true
+
+paths:
+  artifacts: artifacts
+  models: artifacts/models
+  reports: artifacts/reports
+  experiments: artifacts/experiments

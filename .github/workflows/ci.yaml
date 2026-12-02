@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: alphalens
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: alphalens_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U alphalens"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://alphalens:password@localhost:5432/alphalens_test
+      TEST_DATABASE_URL: postgresql+psycopg://alphalens:password@localhost:5432/alphalens_test
+      APP_ENV: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install pinned dependencies
+        run: |
+          pip install -r requirements-lock.txt
+          pip install -e ".[dev]" --no-deps
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Migrations apply cleanly and match the models
+        run: |
+          alembic upgrade head
+          alembic check
+      - name: Tests
+        run: pytest -v --cov=alphalens --cov-report=term-missing

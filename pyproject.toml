@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alphalens-research"
+version = "0.1.0"
+description = "Quantitative equity research, machine learning and strategy backtesting platform."
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = { text = "MIT" }
+dependencies = [
+    "pandas>=3.1,<4",
+    "numpy>=2.5,<3",
+    "scipy>=1.18,<2",
+    "statsmodels>=0.15,<0.16",
+    "scikit-learn>=1.9,<1.10",
+    "joblib>=1.6,<2",
+    "pyarrow>=26",
+    "yfinance>=1.8,<2",
+    "sqlalchemy>=2.1,<2.2",
+    "psycopg[binary]>=3.3,<4",
+    "alembic>=1.20,<2",
+    "pydantic>=2.14,<3",
+    "pydantic-settings>=2.16,<3",
+    "python-dotenv>=1.2,<2",
+    "pyyaml>=6.0,<7",
+    "exchange-calendars>=4.13,<5",
+    "streamlit>=1.68,<2",
+    "plotly>=7.2,<8",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.2,<10",
+    "pytest-cov>=7.1,<8",
+    "ruff>=0.17,<0.18",
+    "jupyter",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "integration: requires a reachable PostgreSQL test database (TEST_DATABASE_URL)",
+]
+
+[tool.coverage.run]
+source = ["alphalens"]
+branch = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PD", "NPY", "S"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+"migrations/**" = ["E501"]

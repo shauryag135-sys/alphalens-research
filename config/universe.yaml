@@ -1,0 +1,75 @@
+# Research universe. Proposed research instruments, not investment recommendations.
+#
+# KNOWN LIMITATION: this list was chosen in 2026 from companies that exist and are
+# large today. Backtesting it over 2016+ introduces survivorship and selection bias.
+# Point-in-time index membership and delisted securities are future work.
+
+name: core_us_large_cap
+description: Fifty US-listed large-cap equities across eleven GICS sectors.
+
+equities:
+  # Information Technology
+  - {ticker: AAPL, company_name: Apple Inc., sector: Information Technology}
+  - {ticker: MSFT, company_name: Microsoft Corporation, sector: Information Technology}
+  - {ticker: NVDA, company_name: NVIDIA Corporation, sector: Information Technology}
+  - {ticker: AMD, company_name: Advanced Micro Devices Inc., sector: Information Technology}
+  - {ticker: AVGO, company_name: Broadcom Inc., sector: Information Technology}
+  - {ticker: ORCL, company_name: Oracle Corporation, sector: Information Technology}
+  - {ticker: CRM, company_name: Salesforce Inc., sector: Information Technology}
+  - {ticker: ADBE, company_name: Adobe Inc., sector: Information Technology}
+  - {ticker: INTC, company_name: Intel Corporation, sector: Information Technology}
+  - {ticker: CSCO, company_name: Cisco Systems Inc., sector: Information Technology}
+  # Financials
+  - {ticker: JPM, company_name: JPMorgan Chase & Co., sector: Financials}
+  - {ticker: BAC, company_name: Bank of America Corporation, sector: Financials}
+  - {ticker: GS, company_name: The Goldman Sachs Group Inc., sector: Financials}
+  - {ticker: MS, company_name: Morgan Stanley, sector: Financials}
+  - {ticker: V, company_name: Visa Inc., sector: Financials}
+  - {ticker: MA, company_name: Mastercard Incorporated, sector: Financials}
+  - {ticker: WFC, company_name: Wells Fargo & Company, sector: Financials}
+  - {ticker: BLK, company_name: BlackRock Inc., sector: Financials}
+  # Health Care
+  - {ticker: UNH, company_name: UnitedHealth Group Incorporated, sector: Health Care}
+  - {ticker: JNJ, company_name: Johnson & Johnson, sector: Health Care}
+  - {ticker: ABBV, company_name: AbbVie Inc., sector: Health Care}
+  - {ticker: MRK, company_name: Merck & Co. Inc., sector: Health Care}
+  - {ticker: PFE, company_name: Pfizer Inc., sector: Health Care}
+  - {ticker: LLY, company_name: Eli Lilly and Company, sector: Health Care}
+  # Consumer Discretionary
+  - {ticker: AMZN, company_name: Amazon.com Inc., sector: Consumer Discretionary}
+  - {ticker: TSLA, company_name: Tesla Inc., sector: Consumer Discretionary}
+  - {ticker: HD, company_name: The Home Depot Inc., sector: Consumer Discretionary}
+  - {ticker: MCD, company_name: McDonald's Corporation, sector: Consumer Discretionary}
+  - {ticker: NKE, company_name: Nike Inc., sector: Consumer Discretionary}
+  - {ticker: SBUX, company_name: Starbucks Corporation, sector: Consumer Discretionary}
+  # Consumer Staples
+  - {ticker: WMT, company_name: Walmart Inc., sector: Consumer Staples}
+  - {ticker: COST, company_name: Costco Wholesale Corporation, sector: Consumer Staples}
+  - {ticker: PG, company_name: The Procter & Gamble Company, sector: Consumer Staples}
+  - {ticker: KO, company_name: The Coca-Cola Company, sector: Consumer Staples}
+  - {ticker: PEP, company_name: PepsiCo Inc., sector: Consumer Staples}
+  # Energy
+  - {ticker: XOM, company_name: Exxon Mobil Corporation, sector: Energy}
+  - {ticker: CVX, company_name: Chevron Corporation, sector: Energy}
+  - {ticker: COP, company_name: ConocoPhillips, sector: Energy}
+  # Communication Services
+  - {ticker: META, company_name: Meta Platforms Inc., sector: Communication Services}
+  - {ticker: GOOGL, company_name: Alphabet Inc. Class A, sector: Communication Services}
+  - {ticker: NFLX, company_name: Netflix Inc., sector: Communication Services}
+  - {ticker: DIS, company_name: The Walt Disney Company, sector: Communication Services}
+  # Industrials
+  - {ticker: CAT, company_name: Caterpillar Inc., sector: Industrials}
+  - {ticker: GE, company_name: GE Aerospace, sector: Industrials}
+  - {ticker: HON, company_name: Honeywell International Inc., sector: Industrials}
+  - {ticker: UPS, company_name: United Parcel Service Inc., sector: Industrials}
+  # Utilities, Materials, Real Estate
+  - {ticker: NEE, company_name: NextEra Energy Inc., sector: Utilities}
+  - {ticker: LIN, company_name: Linde plc, sector: Materials}
+  - {ticker: AMT, company_name: American Tower Corporation, sector: Real Estate}
+  - {ticker: PLD, company_name: Prologis Inc., sector: Real Estate}
+
+benchmarks:
+  - {ticker: SPY, company_name: SPDR S&P 500 ETF Trust, purpose: Primary broad-market benchmark}
+  - {ticker: QQQ, company_name: Invesco QQQ Trust, purpose: Technology-heavy market comparison}
+  - {ticker: IWM, company_name: iShares Russell 2000 ETF, purpose: Small-cap market comparison}
+  - {ticker: DIA, company_name: SPDR Dow Jones Industrial Average ETF Trust, purpose: Large-cap industrial comparison}

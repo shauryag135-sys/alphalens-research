@@ -1,0 +1,44 @@
+# Default strategy configurations from the AlphaLens blueprint (section 8).
+# Parsed and validated by the signal/strategy layer (Milestone 4); until then this
+# file is configuration only.
+
+strategies:
+  momentum:
+    lookback_sessions: [21, 63, 126]
+    weights: [0.2, 0.5, 0.3]
+    top_n: 10
+    rebalance_frequency: monthly
+    allocation: equal_weight
+
+  mean_reversion:
+    components:
+      bollinger_zscore: 0.6   # ranked on -Z20
+      rsi_14: 0.4             # ranked on -RSI
+    top_n: 10
+    rebalance_frequency: weekly
+    allocation: equal_weight
+
+  low_volatility:
+    volatility_window_sessions: 63
+    volatility_floor: 0.0001
+    top_n: 10
+    rebalance_frequency: monthly
+    allocation: equal_weight
+
+  trend_following:
+    fast_sma_sessions: 50
+    slow_sma_sessions: 200
+    top_n: 10
+    rebalance_frequency: monthly
+    allocation: equal_weight
+    cash_when_insufficient_positive_trend: true
+
+  multifactor:
+    weights:
+      momentum: 0.4
+      mean_reversion: 0.2
+      low_volatility: 0.2
+      trend: 0.2
+    top_n: 10
+    rebalance_frequency: monthly
+    allocation: equal_weight

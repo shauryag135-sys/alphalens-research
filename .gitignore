@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.ipynb_checkpoints/
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Data and generated artifacts (market data is not redistributed)
+data/raw/*
+data/processed/*
+artifacts/models/*
+artifacts/reports/*
+artifacts/experiments/*
+!**/.gitkeep
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
