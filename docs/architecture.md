@@ -70,7 +70,9 @@ path writes them. Python code enforces them too; the database is the backstop.
   so a run's database row and its `artifacts/` directory share a name.
 * **CHECK-guarded strings instead of PostgreSQL ENUMs**, because ENUMs are awkward to
   change in migrations.
-* **Unadjusted OHLC plus `adjusted_close`** are stored as reported. Adjusted opens are
-  derived as `open × adjusted_close / close` (see `methodology.md`, Milestone 5).
+* **Provider OHLC plus `adjusted_close`** are stored as reported. With Yahoo, OHLC and
+  volume are split-adjusted (not dividend-adjusted) and `adjusted_close` is split- and
+  dividend-adjusted. Adjusted opens are derived as `open × adjusted_close / close`
+  (see `methodology.md`, Milestone 5).
 * **Benchmarks live in `equities`** with `asset_type = 'etf'`, so their prices share the
   same tables and validation as stocks.
