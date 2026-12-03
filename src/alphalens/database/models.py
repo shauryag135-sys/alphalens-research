@@ -194,8 +194,9 @@ class DatasetVersion(Base):
 class DailyPrice(Base):
     """One trading session of OHLCV data for one instrument, as reported by the provider.
 
-    ``open/high/low/close`` are unadjusted. ``adjusted_close`` is split- and
-    dividend-adjusted; adjusted opens are derived as ``open * adjusted_close / close``.
+    With Yahoo, ``open/high/low/close/volume`` are split-adjusted (not dividend-adjusted)
+    and ``adjusted_close`` is split- and dividend-adjusted, both relative to the latest
+    corporate action. Adjusted opens are derived as ``open * adjusted_close / close``.
     """
 
     __tablename__ = "daily_prices"
