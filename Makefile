@@ -1,4 +1,4 @@
-.PHONY: setup db db-down migrate seed test test-unit lint format check
+.PHONY: setup db db-down migrate seed ingest update report test test-unit lint format check
 
 setup:
 	pip install -e ".[dev]"
@@ -14,6 +14,15 @@ migrate:
 
 seed:
 	python scripts/seed_database.py
+
+ingest:
+	python scripts/ingest_data.py --all --snapshot
+
+update:
+	python scripts/ingest_data.py --incremental
+
+report:
+	python scripts/ingest_data.py --report
 
 test:
 	pytest -v
